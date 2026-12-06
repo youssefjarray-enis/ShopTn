@@ -23,6 +23,51 @@ Site dynamique **Front Office + Back Office** : HTML, CSS, JavaScript, Bootstrap
 **Front Office** — inscription / connexion · catalogue + détail produit · recherche (texte, catégorie, promotions, disponibilité, tri, pagination) sans rechargement (Fetch) · panier (quantités modifiables, montant par ligne, total) · passage de commande · historique « Mes commandes ». Visiteur = consultation ; client connecté = achat.
 
 ## Architecture MVC
+boutique/
+├── index.php                 ← contrôleur frontal des PAGES HTML
+├── api.php                   ← contrôleur frontal de l'API REST (JSON)
+├── .htaccess                 ← URLs propres /api/... + sécurité
+├── README.md
+├── Presentation_ShopTN.pptx
+│
+├── config/
+│   └── config.php            ← paramètres (BD, nom du site, devise, e-mail)
+├── database/
+│   └── schema.sql            ← création des tables + données de démo
+│
+├── app/                      ← tout le code métier (MVC)
+│   ├── bootstrap.php         ← initialisation (session, autoload, helpers)
+│   ├── core/                 ← noyau du mini-framework
+│   │   ├── helpers.php
+│   │   ├── Database.php
+│   │   ├── Controller.php
+│   │   └── Mailer.php
+│   ├── models/               ← M : accès aux données
+│   │   ├── Product.php  Category.php  User.php  Order.php
+│   ├── controllers/          ← C : logique de chaque page / endpoint
+│   │   ├── ShopController.php   AuthController.php
+│   │   ├── CartController.php   OrderController.php
+│   │   ├── ApiController.php
+│   │   └── AdminController.php  AdminProductController.php
+│   │       AdminCategoryController.php  AdminOrderController.php
+│   └── views/                ← V : HTML affiché
+│       ├── layouts/  front.php  admin.php  bare.php
+│       ├── shop/     index.php  show.php  404.php
+│       ├── auth/     login.php  register.php
+│       ├── cart/     index.php
+│       ├── order/    mine.php
+│       └── admin/    login.php  dashboard.php
+│           ├── products/    index.php  form.php
+│           ├── categories/  index.php  form.php
+│           └── orders/      index.php  show.php
+│
+├── public/                   ← ressources accessibles par le navigateur
+│   ├── css/style.css
+│   ├── js/app.js             ← Fetch/AJAX (catalogue, panier)
+│   ├── img/placeholder.svg
+│   └── uploads/              ← photos des produits envoyées par l'admin
+├── storage/mail.log          ← journal des e-mails envoyés
+└── docs/                     ← UML.md + uml/*.png / *.dot
 ```
 index.php  api.php          Contrôleurs frontaux
 app/core/        Controller, Database (PDO), Mailer, helpers
