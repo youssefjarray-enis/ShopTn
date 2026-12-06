@@ -1,0 +1,3 @@
+digraph MVC { rankdir=LR; fontname="Helvetica"; node [shape=box,style="rounded,filled",fontname="Helvetica",fontsize=12,fillcolor="#f5f6fd",color="#4c3fd1"]; edge [fontname="Helvetica",fontsize=10];
+ B [label="Navigateur\nHTML · CSS · Bootstrap · JS",fillcolor="#e8e6ff"]; F [label="Front controller\nindex.php / api.php"]; C [label="Controllers\nShop · Auth · Cart · Order\nAdmin*"]; M [label="Models (PDO)\nProduct · Category\nUser · Order"]; D [label="MySQL",shape=cylinder,fillcolor="#ffe3d1"]; V [label="Views (PHP)\n+ layouts Bootstrap"];
+ B -> F [label="HTTP / Fetch (JSON)"]; F -> C [label="route"]; C -> M; M -> D [label="SQL préparé"]; C -> V; V -> B [label="HTML"]; C -> B [label="JSON (API REST)",style=dashed]; }

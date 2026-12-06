@@ -1,0 +1,7 @@
+# URLs propres pour l'API : /api/products  ->  api.php?path=products
+RewriteEngine On
+RewriteRule ^api/?(.*)$ api.php?path=$1 [QSA,L]
+Options -Indexes
+<FilesMatch "\.(sql|log)$">
+  Require all denied
+</FilesMatch>

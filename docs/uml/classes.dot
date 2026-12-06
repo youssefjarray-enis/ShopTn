@@ -1,0 +1,10 @@
+digraph CL { rankdir=TB; fontname="Helvetica"; node [shape=record,fontname="Helvetica",fontsize=10,style=filled,fillcolor="#f5f6fd"]; edge [fontname="Helvetica",fontsize=9];
+ User [label="{User|id : int\lnom : string\lemail : string\lpassword : string (hash)\lrole : client / admin\l|+ findByEmail()\l+ create()\l}"];
+ Category [label="{Category|id : int\lcode : string\lnom : string\ldescription : text\l|+ all()\l+ find()\l+ save()\l+ delete()\l}"];
+ Product [label="{Product|id : int\lreference : string\ldesignation : string\ldescription : text\lstock : int\lprix : decimal\lprix_promo : decimal\lphoto : string\ldisponible : bool\lpromo : bool\l|+ search(filtres, page)\l+ find()\l+ save()\l+ delete()\l}"];
+ Order [label="{Order|id : int\ldate_commande : datetime\lstatut : en_attente / validee / annulee\ltotal : decimal\ldate_livraison : date\l|+ create()\l+ validate()\l+ cancel()\l+ forUser()\l}"];
+ OrderItem [label="{OrderItem|id : int\ldesignation : string\lquantite : int\lprix_unitaire : decimal\l}"];
+ Category -> Product [arrowhead=none,headlabel="0..*",taillabel="1",label="contient"];
+ User -> Order [arrowhead=none,headlabel="0..*",taillabel="1",label="passe"];
+ Order -> OrderItem [arrowhead=none,arrowtail=diamond,dir=both,headlabel="1..*",taillabel="1",label="composée de"];
+ Product -> OrderItem [arrowhead=none,headlabel="0..*",taillabel="1",label="référencé par"]; }

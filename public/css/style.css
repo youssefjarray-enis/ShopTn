@@ -1,0 +1,29 @@
+:root{--brand:#2d2a7b;--brand-2:#4c3fd1;--accent:#ff7a2f;--accent-d:#e8631a;--soft:#f5f6fd;--radius:16px}
+body{background:var(--soft);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#22223b}
+.navbar-shop{background:linear-gradient(90deg,var(--brand),var(--brand-2));box-shadow:0 4px 18px rgba(45,42,123,.25)}
+.navbar-shop .navbar-brand,.navbar-shop .nav-link{color:#fff!important}
+.navbar-shop .nav-link:hover{opacity:.85}
+.search-input{border:0;border-radius:999px;padding-left:1.1rem}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;border-radius:999px;padding-inline:1.2rem}
+.btn-accent:hover,.btn-accent:focus{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
+.hero{background:linear-gradient(120deg,var(--brand) 0%,var(--brand-2) 60%,#7b6cff 100%);color:#fff;border-radius:var(--radius);padding:2.2rem 2rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.12)}
+.card{border:0;border-radius:var(--radius);box-shadow:0 2px 14px rgba(45,42,123,.08)}
+.filter-card{position:sticky;top:84px}
+.list-group-item.active{background:var(--brand-2);border-color:var(--brand-2)}
+.product-card{transition:transform .2s,box-shadow .2s;overflow:hidden;position:relative}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(45,42,123,.18)}
+.product-card img{aspect-ratio:4/3;object-fit:cover;background:#eef0fb}
+.badge-promo{position:absolute;top:10px;left:10px;z-index:2;background:#e63946;color:#fff;border-radius:999px;padding:.4rem .7rem}
+.price{color:var(--brand-2);font-weight:700}
+.footer-shop{background:var(--brand);color:#cfd0f5}.footer-shop a{color:#fff}
+.auth-bg{background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+.admin-side{width:250px;background:linear-gradient(180deg,var(--brand),#1c1a52);flex-shrink:0}
+.admin-side .nav-link{color:#dcdcff;border-radius:10px}.admin-side .nav-link:hover,.admin-side .nav-link.active{background:rgba(255,255,255,.14);color:#fff}
+@media(max-width:991px){.admin-side{width:100%}}
+.thumb{width:48px;height:48px;object-fit:cover;border-radius:8px}
+.stat{text-align:left}
+.cart-summary{position:sticky;top:84px}
+.cart-img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+.skeleton{height:280px;border-radius:var(--radius);background:linear-gradient(90deg,#e9ebf8 25%,#f6f7fd 37%,#e9ebf8 63%);background-size:400% 100%;animation:sk 1.2s infinite}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}

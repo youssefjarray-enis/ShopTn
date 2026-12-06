@@ -1,0 +1,10 @@
+digraph UC { rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica",fontsize=11]; edge [fontname="Helvetica",fontsize=9];
+ Visiteur [shape=box,style="rounded,filled",fillcolor="#e8e6ff",label="Visiteur"]; Client [shape=box,style="rounded,filled",fillcolor="#ffe3d1",label="Client"]; Admin [shape=box,style="rounded,filled",fillcolor="#d9f2e3",label="Administrateur"];
+ subgraph cluster_f { label="Front Office"; style="rounded,dashed"; color="#4c3fd1";
+  node [shape=ellipse,style=filled,fillcolor="#f5f6fd"];
+  u1 [label="Consulter le catalogue"]; u2 [label="Voir le détail d'un produit"]; u3 [label="Rechercher / filtrer\n(catégorie, promo…)"]; u4 [label="S'inscrire"]; u5 [label="Se connecter"]; u6 [label="Gérer le panier"]; u7 [label="Passer une commande"]; u8 [label="Consulter mes commandes"]; }
+ subgraph cluster_b { label="Back Office"; style="rounded,dashed"; color="#2d8a5b";
+  node [shape=ellipse,style=filled,fillcolor="#f0faf4"];
+  a1 [label="S'authentifier"]; a2 [label="Gérer les produits"]; a3 [label="Gérer les catégories"]; a4 [label="Suivre les commandes"]; a5 [label="Valider une commande\n+ e-mail au client"]; }
+ Visiteur -> {u1 u2 u3 u4 u5 u6}; Client -> {u5 u6 u7 u8}; Admin -> {a1 a2 a3 a4};
+ Client -> Visiteur [arrowhead=empty,style=dashed,label="hérite"]; a4 -> a5 [style=dashed,label="«include»"]; u7 -> u5 [style=dashed,label="«include»"]; }

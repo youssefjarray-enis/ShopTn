@@ -1,0 +1,53 @@
+# ShopTN — Boutique en ligne (ENIS · GI2 · Techniques et Langages Internet 2)
+
+Site dynamique **Front Office + Back Office** : HTML, CSS, JavaScript, Bootstrap 5, PHP 8 (PDO), Fetch/AJAX, architecture **MVC**, **API REST JSON**.
+
+## Installation (XAMPP / WAMP / Laragon)
+1. Copier le dossier `boutique/` dans `htdocs/` (ou `www/`). PHP ≥ 8.1, MySQL/MariaDB, extension `fileinfo` + `pdo_mysql`.
+2. Importer `database/schema.sql` (phpMyAdmin → Importer) : crée la base `boutique` + données de démo.
+3. Adapter `config/config.php` si besoin (utilisateur/mot de passe MySQL).
+4. Ouvrir `http://localhost/boutique/`.
+
+| Rôle | Accès | Identifiants démo |
+|---|---|---|
+| Visiteur | `/boutique/` | — |
+| Client | `/boutique/index.php?r=auth/login` | client@shoptn.tn / Client@1234 |
+| Administrateur | `/boutique/index.php?r=admin/login` | admin@shoptn.tn / Admin@1234 |
+
+> E-mails : l'envoi utilise `mail()`. En local (sans SMTP) chaque e-mail est **toujours journalisé** dans `storage/mail.log`
+> (pratique pour la démo). Pour un vrai envoi, configurer `sendmail_path`/SMTP dans `php.ini`.
+
+## Fonctionnalités
+**Back Office** — authentification admin · CRUD produits (référence, désignation, stock, prix, photo, disponible, promo…) · CRUD catégories (code, nom, description) · suivi des commandes (filtre par statut, détail) · **validation** d'une commande avec date de livraison ⇒ **e-mail au client** · annulation (stock restitué) · tableau de bord.
+
+**Front Office** — inscription / connexion · catalogue + détail produit · recherche (texte, catégorie, promotions, disponibilité, tri, pagination) sans rechargement (Fetch) · panier (quantités modifiables, montant par ligne, total) · passage de commande · historique « Mes commandes ». Visiteur = consultation ; client connecté = achat.
+
+## Architecture MVC
+```
+index.php  api.php          Contrôleurs frontaux
+app/core/        Controller, Database (PDO), Mailer, helpers
+app/models/      Product, Category, User, Order
+app/controllers/ Shop, Auth, Cart, Order, Admin*, ApiController
+app/views/       layouts (front, admin, bare) + pages
+public/          css, js (Fetch), img, uploads
+database/schema.sql   docs/UML.md + docs/uml/*.png
+```
+
+## API REST (JSON) — `api.php?path=…` (ou `/api/…` avec `.htaccess` + mod_rewrite)
+| Méthode | Ressource | Description |
+|---|---|---|
+| GET | `products?category=&q=&promo=1&dispo=1&sort=prix_asc&page=` | Liste paginée/filtrée |
+| GET | `products/{id}` · `categories` | Détail produit · catégories |
+| GET | `cart` | Contenu du panier (lignes, total) |
+| POST | `cart/items` `{product_id, quantite}` | Ajouter |
+| PUT / DELETE | `cart/items/{product_id}` | Modifier la quantité / retirer |
+| POST | `orders` | Valider le panier (client connecté) |
+| GET | `orders` | Commandes du client connecté |
+
+## Sécurité
+Requêtes préparées PDO (injection SQL) · `password_hash`/`password_verify` · `session_regenerate_id` · jeton **CSRF** sur tous les POST/PUT/DELETE · échappement systématique des sorties (XSS) · upload contrôlé (taille, type MIME réel, nom aléatoire, PHP interdit dans `uploads/`) · prix du panier relus en base · transaction + décrément de stock conditionnel · dossiers `app/`, `config/`, `storage/` interdits d'accès web.
+
+## Livrables
+`boutique/` (projet) · `docs/UML.md` + diagrammes · `Presentation_ShopTN.pptx` · vidéo de démonstration 5–10 min (à enregistrer : parcours conseillé ci-dessous).
+
+**Scénario de démo conseillé** : visiteur (catalogue, filtres, promo, détail) → inscription → panier (quantités) → commande → admin : produits/catégories → validation de la commande + e-mail (`storage/mail.log`) → client : « Mes commandes ».
