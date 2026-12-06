@@ -23,6 +23,7 @@ Site dynamique **Front Office + Back Office** : HTML, CSS, JavaScript, Bootstrap
 **Front Office** — inscription / connexion · catalogue + détail produit · recherche (texte, catégorie, promotions, disponibilité, tri, pagination) sans rechargement (Fetch) · panier (quantités modifiables, montant par ligne, total) · passage de commande · historique « Mes commandes ». Visiteur = consultation ; client connecté = achat.
 
 ## Architecture MVC
+```
 boutique/
 ├── index.php                 ← contrôleur frontal des PAGES HTML
 ├── api.php                   ← contrôleur frontal de l'API REST (JSON)
@@ -67,7 +68,8 @@ boutique/
 │   ├── img/placeholder.svg
 │   └── uploads/              ← photos des produits envoyées par l'admin
 ├── storage/mail.log          ← journal des e-mails envoyés
-└── docs/                     ← UML.md + uml/*.png / *.dot
+└── docs/
+```                     ← UML.md + uml/*.png / *.dot
 ```
 index.php  api.php          Contrôleurs frontaux
 app/core/        Controller, Database (PDO), Mailer, helpers
