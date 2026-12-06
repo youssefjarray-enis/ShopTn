@@ -1,4 +1,4 @@
-# ShopTN — Boutique en ligne (ENIS · GI2 · Techniques et Langages Internet 2)
+# ShopTN — Boutique en ligne 
 
 Site dynamique **Front Office + Back Office** : HTML, CSS, JavaScript, Bootstrap 5, PHP 8 (PDO), Fetch/AJAX, architecture **MVC**, **API REST JSON**.
 
